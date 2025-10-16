@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="personales_por_id" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="f0b18a10-1234-4c5a-9a55-123456789abc">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Postgres"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="PERSONAL_ID" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[SELECT p.id, p.cedula, p.Nombre_completo, pp.nombre AS cargo, 
+                   p.telefono, p.estado, p.correo, p.fecha_registro
+            FROM Personales p
+            INNER JOIN p_puesto pp ON p.cargo = pp.id
+            WHERE p.id = $P{PERSONAL_ID}]]>
+	</queryString>
+	<field name="id" class="java.lang.Integer"/>
+	<field name="cedula" class="java.lang.Integer"/>
+	<field name="Nombre_completo" class="java.lang.String"/>
+	<field name="cargo" class="java.lang.String"/>
+	<field name="telefono" class="java.lang.String"/>
+	<field name="estado" class="java.lang.String"/>
+	<field name="correo" class="java.lang.String"/>
+	<field name="fecha_registro" class="java.sql.Timestamp"/>
+	<title>
+		<band height="60">
+			<staticText>
+				<reportElement x="0" y="10" width="555" height="30" uuid="f7b18a10-4567-4d5b-8a55-abcdef123456"/>
+				<textElement textAlignment="Center">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reporte de Personal por ID]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="200">
+			<textField>
+				<reportElement x="0" y="0" width="300" height="20" uuid="1a2b3c4d-1111-4e22-aaaa-111111111111"/>
+				<textFieldExpression><![CDATA["ID: " + $F{id}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="25" width="300" height="20" uuid="2b3c4d5e-2222-4f33-bbbb-222222222222"/>
+				<textFieldExpression><![CDATA["Cédula: " + $F{cedula}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="50" width="400" height="20" uuid="3c4d5e6f-3333-4a44-cccc-333333333333"/>
+				<textFieldExpression><![CDATA["Nombre Completo: " + $F{Nombre_completo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="75" width="300" height="20" uuid="4d5e6f70-4444-4b55-dddd-444444444444"/>
+				<textFieldExpression><![CDATA["Cargo: " + $F{cargo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="100" width="300" height="20" uuid="5e6f7081-5555-4c66-eeee-555555555555"/>
+				<textFieldExpression><![CDATA["Teléfono: " + $F{telefono}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="125" width="300" height="20" uuid="6f708192-6666-4d77-ffff-666666666666"/>
+				<textFieldExpression><![CDATA["Estado: " + $F{estado}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="150" width="400" height="20" uuid="708192a3-7777-4e88-aaaa-bbbbbbbbbbbb"/>
+				<textFieldExpression><![CDATA["Correo: " + $F{correo}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy HH:mm">
+				<reportElement x="0" y="175" width="300" height="20" uuid="8192a3b4-8888-4f99-bbbb-cccccccccccc"/>
+				<textFieldExpression><![CDATA["Fecha de Registro: " + $F{fecha_registro}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

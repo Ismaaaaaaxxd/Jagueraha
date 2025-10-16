@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Clientes" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4d836851-c4ba-4f22-bc54-41850483a9f5">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Postgres"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT * FROM cliente]]>
+	</queryString>
+	<field name="nombre_empresa" class="java.lang.String"/>
+	<field name="ruc" class="java.lang.String"/>
+	<field name="nombre_contacto" class="java.lang.String"/>
+	<field name="telefono_contacto" class="java.lang.String"/>
+	<field name="email_contacto" class="java.lang.String"/>
+	<field name="fecha_registro" class="java.sql.Timestamp"/>
+	<title>
+		<band height="60">
+			<staticText>
+				<reportElement mode="Opaque" x="-20" y="-20" width="595" height="70" backcolor="#0EA57B" uuid="a03412b3-21b2-4c64-8cc9-552c755d15b3">
+					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="28" isBold="true" isUnderline="false"/>
+					<paragraph firstLineIndent="20"/>
+				</textElement>
+				<text><![CDATA[Reporte de Clientes]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="25">
+			<staticText>
+				<reportElement x="0" y="0" width="100" height="20" uuid="848f848f-9629-4457-bb53-d5bf21ac2749"/>
+				<text><![CDATA[Empresa]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="100" y="0" width="80" height="20" uuid="d5f834a5-bf15-4b0c-93cb-ebd56fce1f6b"/>
+				<text><![CDATA[RUC]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="180" y="0" width="160" height="20" uuid="7ea9a597-e88e-4c64-a47e-8365a86cff84"/>
+				<text><![CDATA[Nombre del Contacto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="340" y="0" width="100" height="20" uuid="32065b3a-1b6b-4762-897e-e8817424f83c"/>
+				<text><![CDATA[Teléfono]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="440" y="0" width="115" height="20" uuid="1d50e945-2cea-4974-8a59-3269d1d3fc2e"/>
+				<text><![CDATA[Fecha de Registro]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<textField>
+				<reportElement x="0" y="0" width="100" height="20" uuid="fb1d7439-43f2-4d82-b05d-6953c257bc80"/>
+				<textFieldExpression><![CDATA[$F{nombre_empresa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="100" y="0" width="80" height="20" uuid="3cbc6ded-3aba-4833-81e9-dcc681b09764"/>
+				<textFieldExpression><![CDATA[$F{ruc}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="180" y="0" width="160" height="20" uuid="31245ae1-2a4f-4907-b409-3937608caded"/>
+				<textFieldExpression><![CDATA[$F{nombre_contacto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="340" y="0" width="100" height="20" uuid="afecffda-162a-4a4d-b71a-cd9d91249cd5"/>
+				<textFieldExpression><![CDATA[$F{telefono_contacto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="440" y="0" width="115" height="20" uuid="5d57d7b0-642e-4c82-860c-64957bf4ee61"/>
+				<textFieldExpression><![CDATA[$F{fecha_registro}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="20">
+			<textField>
+				<reportElement x="0" y="0" width="200" height="20" uuid="e16dc42e-8f6d-4eef-a609-7eb1b0421537"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="400" y="0" width="150" height="20" uuid="d624c326-4959-4965-8424-632e5ff6d2af"/>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

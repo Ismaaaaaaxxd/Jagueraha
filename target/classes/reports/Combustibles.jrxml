@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Combustibles" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="abcdef12-3456-7890-abcd-ef1234567890">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Postgres"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<queryString>
+		<![CDATA[SELECT id_combustible, nombre, precio_litro
+            FROM combustibles
+            ORDER BY id_combustible]]>
+	</queryString>
+	<field name="id_combustible" class="java.lang.Integer"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="precio_litro" class="java.math.BigDecimal"/>
+	<title>
+		<band height="50">
+			<staticText>
+				<reportElement x="0" y="0" width="555" height="30" uuid="2a79b139-4613-4d24-bbec-60bfea5a0107"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reporte de Combustibles]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="20">
+			<textField>
+				<reportElement x="0" y="0" width="50" height="20" uuid="b14c49de-a545-4aa9-8b38-55d13ebbab07"/>
+				<textFieldExpression><![CDATA["ID"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="50" y="0" width="300" height="20" uuid="d34757fe-5aaa-4016-a028-dc000e395941"/>
+				<textFieldExpression><![CDATA["Nombre"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="350" y="0" width="205" height="20" uuid="0ee7d49f-223e-454d-9667-f43bf6fd69a4"/>
+				<textFieldExpression><![CDATA["Precio por Litro"]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<textField>
+				<reportElement x="0" y="0" width="50" height="20" uuid="5871c468-26dd-4d9c-8351-311408fdab7b"/>
+				<textFieldExpression><![CDATA[$F{id_combustible}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="50" y="0" width="300" height="20" uuid="063d95bc-415e-45e6-b670-c79a5764bcc4"/>
+				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="350" y="0" width="205" height="20" uuid="87339e82-d450-4385-8143-ae9abc281750"/>
+				<textFieldExpression><![CDATA[$F{precio_litro}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

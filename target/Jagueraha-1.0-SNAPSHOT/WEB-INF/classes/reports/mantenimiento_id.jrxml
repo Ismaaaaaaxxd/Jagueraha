@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MantenimientoPorId" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b73bee35-df69-472c-ac93-ba93f0ce6fb4">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Postgres"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="ID_MANTENIMIENTO" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[SELECT mt.id_mantenimiento, mt.fecha_mantenimiento, mt.kilometraje, mt.tipo_mantenimiento,
+               mt.costo, mt.taller_responsable,
+               v.descripcion AS vehiculo
+        FROM mantenimientos mt
+        JOIN vehiculos v ON mt.id_vehiculo = v.id
+        WHERE mt.id_mantenimiento = $P{ID_MANTENIMIENTO}]]>
+	</queryString>
+	<field name="id_mantenimiento" class="java.lang.Integer"/>
+	<field name="fecha_mantenimiento" class="java.sql.Date"/>
+	<field name="kilometraje" class="java.lang.Integer"/>
+	<field name="tipo_mantenimiento" class="java.lang.String"/>
+	<field name="costo" class="java.math.BigDecimal"/>
+	<field name="taller_responsable" class="java.lang.String"/>
+	<field name="vehiculo" class="java.lang.String"/>
+	<title>
+		<band height="60">
+			<staticText>
+				<reportElement x="0" y="10" width="555" height="30" uuid="361d16b6-c29c-47c1-9941-3dd3e69955f9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reporte de Mantenimiento]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="180">
+			<staticText>
+				<reportElement x="0" y="0" width="150" height="20" uuid="78f74a1b-1a6f-4ea6-a7ae-febd39c1c530"/>
+				<text><![CDATA[ID Mantenimiento:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="0" width="200" height="20" uuid="370ad6ca-ba05-4f5a-8600-765637b064d2"/>
+				<textFieldExpression><![CDATA[$F{id_mantenimiento}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="20" width="150" height="20" uuid="12676ee6-e94c-44dd-904f-5f34657b2527"/>
+				<text><![CDATA[Vehículo:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="20" width="300" height="20" uuid="657a6904-f7ab-4493-a525-581bacfc5a17"/>
+				<textFieldExpression><![CDATA[$F{vehiculo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="40" width="150" height="20" uuid="2d633bda-dea3-40dd-934f-e093a5e87def"/>
+				<text><![CDATA[Fecha de Mantenimiento:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="40" width="200" height="20" uuid="59057869-bd4f-46a9-9f13-14920626611f"/>
+				<textFieldExpression><![CDATA[$F{fecha_mantenimiento}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="60" width="150" height="20" uuid="840edccb-0a3c-453e-a79f-8b35805ac2d7"/>
+				<text><![CDATA[Kilometraje:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="60" width="200" height="20" uuid="af946249-2bf8-4f22-91c1-8231c668f6db"/>
+				<textFieldExpression><![CDATA[$F{kilometraje}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="80" width="150" height="20" uuid="312746a0-e6fd-4389-be7f-a40871a92e4b"/>
+				<text><![CDATA[Tipo de Mantenimiento:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="80" width="300" height="20" uuid="5b589ce8-0f0b-46fe-b4e4-0fcdd2259172"/>
+				<textFieldExpression><![CDATA[$F{tipo_mantenimiento}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="100" width="150" height="20" uuid="979aa7f8-ca9d-4369-b54b-14b656f95122"/>
+				<text><![CDATA[Costo:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="100" width="200" height="20" uuid="2ffe2bc5-b0e1-4668-9a81-edf8bb6e6607"/>
+				<textFieldExpression><![CDATA[$F{costo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="120" width="150" height="20" uuid="dd158fad-2ce4-4b86-9b17-9ee00fd3dc82"/>
+				<text><![CDATA[Taller Responsable:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="120" width="300" height="20" uuid="d33b8cf8-65c8-4ad3-b337-b94dd0804fb6"/>
+				<textFieldExpression><![CDATA[$F{taller_responsable}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

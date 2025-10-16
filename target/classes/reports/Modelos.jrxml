@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ModelosReporte" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="abcd5678-1234-90ab-cdef-9876543210ff">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Postgres"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<queryString>
+		<![CDATA[SELECT 
+            mo.id,
+            mo.nombre AS modelo,
+            mo.num_puertas,
+            mo.num_plazas,
+            ma.nombre AS marca
+        FROM modelos mo
+        JOIN marcas ma ON mo.id_marca = ma.id
+        ORDER BY ma.nombre, mo.nombre]]>
+	</queryString>
+	<field name="id" class="java.lang.Integer"/>
+	<field name="modelo" class="java.lang.String"/>
+	<field name="num_puertas" class="java.lang.String"/>
+	<field name="num_plazas" class="java.lang.String"/>
+	<field name="marca" class="java.lang.String"/>
+	<title>
+		<band height="50">
+			<staticText>
+				<reportElement x="0" y="10" width="555" height="30" uuid="2ad19bb8-5025-4646-8135-90f3704e3de5"/>
+				<textElement textAlignment="Center">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reporte de Modelos de Vehículos]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="20">
+			<staticText>
+				<reportElement x="0" y="0" width="50" height="20" uuid="c0ba0d36-7a21-482d-b109-0f0b7ec94784"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="60" y="0" width="150" height="20" uuid="57eed020-7b29-4dd3-9f90-9e23dfd24d3c"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Modelo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="220" y="0" width="80" height="20" uuid="661f646b-9366-4e92-af03-3ba69f4db102"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Puertas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="310" y="0" width="80" height="20" uuid="2765b701-92ce-4e9f-8d59-e5a81a0abd1c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Plazas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="0" width="150" height="20" uuid="bc2d1199-4d51-4f9f-abd6-2c030c25e75d"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Marca]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<textField>
+				<reportElement x="0" y="0" width="50" height="20" uuid="ea97b0fe-7d42-414c-bf2c-9f7fa343fc95"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="0" width="150" height="20" uuid="35d4e1de-b0e0-4726-ace2-15655110bacd"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{modelo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="220" y="0" width="80" height="20" uuid="cb230865-a8a8-4545-944b-880f52eea1b4"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{num_puertas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="310" y="0" width="80" height="20" uuid="82eb828d-f5de-4877-b7ed-7ad5882ec600"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{num_plazas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="400" y="0" width="150" height="20" uuid="b9058cbc-4bff-493c-9795-c3d9fed9c8f8"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{marca}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

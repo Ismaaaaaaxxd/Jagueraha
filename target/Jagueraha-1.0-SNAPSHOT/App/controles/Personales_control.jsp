@@ -1,0 +1,276 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ include file="../conexion/Conexion.jsp" %>
+<%@page import="java.sql.PreparedStatement"%>
+<%@page import="java.sql.ResultSet"%>
+<%@page import="java.sql.Statement"%>
+<%@page import="java.sql.Timestamp"%>
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="java.sql.SQLException"%>
+<%@page import="jakarta.servlet.http.HttpServletResponse"%>
+
+<%
+    PreparedStatement ps = null;
+    ResultSet rs = null;
+    Statement st = null;
+
+    String tipo = request.getParameter("campo");
+    String cedula = request.getParameter("cedula");
+    String nombre = request.getParameter("nombre");
+    String cargoId = request.getParameter("cargo"); // Now receiving cargo ID
+    String correo = request.getParameter("correo");
+    String telefono = request.getParameter("telefono");
+    String estado = request.getParameter("estado");
+    String pk = request.getParameter("pk");
+    if (cedula != null) cedula = cedula.trim();
+    if (nombre != null) nombre = nombre.trim();
+    if (cargoId != null) cargoId = cargoId.trim(); // Ensure it's trimmed
+    if (correo != null) correo = correo.trim();
+    if (telefono != null) telefono = telefono.trim();
+    if (estado != null) estado = estado.trim();
+
+
+    if (tipo == null) {
+        
+        response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+        out.print("Tipo de operación no reconocido.");
+        return;
+    }
+
+    try {
+        switch (tipo) {
+            case "guardar":
+                String checkSql;
+                ResultSet checkRs;
+                // --- Validaciones de unicidad antes de la inserción ---
+                // Para cédula (INT en DB), usar Integer.parseInt(cedula)
+                checkSql = "SELECT COUNT(*) FROM Personales WHERE cedula = ?";
+                ps = conn.prepareStatement(checkSql);
+                ps.setInt(1, Integer.parseInt(cedula)); // CORRECCIÓN: Usar setInt para columna INT
+                checkRs = ps.executeQuery();
+                checkRs.next();
+                if (checkRs.getInt(1) > 0) {
+                    out.print("cedula_existe");
+                    return;
+                }
+                checkRs.close();
+                ps.close();
+
+                // Para teléfono (VARCHAR en DB), usar setString
+                checkSql = "SELECT COUNT(*) FROM Personales WHERE telefono = ?";
+                ps = conn.prepareStatement(checkSql);
+                ps.setString(1, telefono);
+                checkRs = ps.executeQuery();
+                checkRs.next();
+                if (checkRs.getInt(1) > 0) {
+                    out.print("telefono_existe");
+                    return;
+                }
+                checkRs.close();
+                ps.close();
+
+                // Para correo (VARCHAR en DB), usar setString
+                checkSql = "SELECT COUNT(*) FROM Personales WHERE LOWER(correo) = LOWER(?)";
+                ps = conn.prepareStatement(checkSql);
+                ps.setString(1, correo);
+                checkRs = ps.executeQuery();
+                checkRs.next();
+                if (checkRs.getInt(1) > 0) {
+                    out.print("correo_existe");
+                    return;
+                }
+                checkRs.close();
+                ps.close();
+
+                // Para nombre_completo (VARCHAR en DB), usar setString
+                checkSql = "SELECT COUNT(*) FROM Personales WHERE LOWER(nombre_completo) = LOWER(?)";
+                ps = conn.prepareStatement(checkSql);
+                ps.setString(1, nombre);
+                checkRs = ps.executeQuery();
+                checkRs.next();
+                if (checkRs.getInt(1) > 0) {
+                    out.print("nombre_existe");
+                    return;
+                }
+                checkRs.close();
+                ps.close();
+                
+                // Usar cargoId (integer) en lugar del nombre del cargo para la inserción
+                String insertSql = "INSERT INTO Personales(cedula, nombre_completo, cargo, telefono, estado, correo) VALUES(?, ?, ?, ?, ?, ?)";
+                ps = conn.prepareStatement(insertSql);
+                ps.setInt(1, Integer.parseInt(cedula)); // CORRECCIÓN: Usar setInt para columna INT
+                ps.setString(2, nombre);
+                ps.setInt(3, Integer.parseInt(cargoId)); // Almacenar como ID entero
+                ps.setString(4, telefono);
+                ps.setString(5, estado);
+                ps.setString(6, correo);
+                ps.executeUpdate();
+                out.print("exito"); 
+                break;
+
+            case "listar":
+                // Unir con p_puesto para obtener el nombre del cargo
+                st = conn.createStatement();
+                rs = st.executeQuery("SELECT p.id, p.cedula, p.nombre_completo, pp.nombre as cargo_nombre, p.telefono, p.estado, p.correo, p.fecha_registro, p.cargo as cargo_id FROM Personales p JOIN p_puesto pp ON p.cargo = pp.id ORDER BY p.id DESC"); 
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+
+                while (rs.next()) {
+                    int id = rs.getInt("id");
+                    String ced = rs.getString("cedula");
+                    String nom = rs.getString("nombre_completo");
+                    String carNombre = rs.getString("cargo_nombre"); // Obtener el nombre del cargo para mostrar
+                    int carId = rs.getInt("cargo_id"); // Obtener el ID del cargo para la modificación
+                    String tel = rs.getString("telefono");
+                    String est = rs.getString("estado");
+                    String corr = rs.getString("correo");
+                    Timestamp fechaRegistro = rs.getTimestamp("fecha_registro");
+                    String fechaFormateada = "";
+                    if (fechaRegistro != null) {
+                        fechaFormateada = sdf.format(fechaRegistro);
+                    }
+%>
+<tr>
+    <td><%= id%></td>
+    <td><%= ced%></td>
+    <td><%= nom%></td>
+    <td><%= carNombre%></td> <%-- Mostrar el nombre del cargo --%>
+    <td><%= tel%></td>
+    <td><%= corr%></td>
+    <td><%= est%></td>
+    <td><%= fechaFormateada%></td>
+    <td>
+        <a style="cursor: pointer">
+            <i class="fas fa-edit" style="color:green"
+               onclick="datosModif('<%= id%>', '<%= ced%>', '<%= nom%>', '<%= carId%>', '<%= tel%>', '<%= corr%>', '<%= est%>')" <%-- Pasar el ID del cargo --%>
+               data-toggle="modal" data-target="#exampleModal"></i>
+        </a>
+        <a style="cursor: pointer">
+            <i class="fas fa-trash-alt" style="color:red"
+               onclick="dell(<%= id%>)"></i>
+        </a>
+        <a href="${pageContext.request.contextPath}/reportePersonalesPorId?id=<%= rs.getString("id")%>" target="_blank" class="nav-icon bi bi-printer" title="Imprimir"></a>
+    </td>
+</tr>
+<%
+                }
+                break;
+
+            case "modificar":
+                // --- Validaciones de unicidad antes de la modificación ---
+                // Para cédula (INT en DB), usar Integer.parseInt(cedula)
+                checkSql = "SELECT COUNT(*) FROM Personales WHERE cedula = ? AND id <> ?";
+                ps = conn.prepareStatement(checkSql);
+                ps.setInt(1, Integer.parseInt(cedula)); // CORRECCIÓN: Usar setInt para columna INT
+                ps.setInt(2, Integer.parseInt(pk));
+                checkRs = ps.executeQuery();
+                checkRs.next();
+                if (checkRs.getInt(1) > 0) {
+                    out.print("cedula_existe");
+                    return;
+                }
+                checkRs.close();
+                ps.close();
+
+                // Para teléfono (VARCHAR en DB), usar setString
+                checkSql = "SELECT COUNT(*) FROM Personales WHERE telefono = ? AND id <> ?";
+                ps = conn.prepareStatement(checkSql);
+                ps.setString(1, telefono);
+                ps.setInt(2, Integer.parseInt(pk));
+                checkRs = ps.executeQuery();
+                checkRs.next();
+                if (checkRs.getInt(1) > 0) {
+                    out.print("telefono_existe");
+                    return;
+                }
+                checkRs.close();
+                ps.close();
+
+                // Para correo (VARCHAR en DB), usar setString
+                checkSql = "SELECT COUNT(*) FROM Personales WHERE LOWER(correo) = LOWER(?) AND id <> ?";
+                ps = conn.prepareStatement(checkSql);
+                ps.setString(1, correo);
+                ps.setInt(2, Integer.parseInt(pk));
+                checkRs = ps.executeQuery();
+                checkRs.next();
+                if (checkRs.getInt(1) > 0) {
+                    out.print("correo_existe");
+                    return;
+                }
+                checkRs.close();
+                ps.close();
+
+                // Para nombre_completo (VARCHAR en DB), usar setString
+                checkSql = "SELECT COUNT(*) FROM Personales WHERE LOWER(nombre_completo) = LOWER(?) AND id <> ?";
+                ps = conn.prepareStatement(checkSql);
+                ps.setString(1, nombre);
+                ps.setInt(2, Integer.parseInt(pk));
+                checkRs = ps.executeQuery();
+                checkRs.next();
+                if (checkRs.getInt(1) > 0) {
+                    out.print("nombre_existe");
+                    return;
+                }
+                checkRs.close();
+                ps.close();
+
+                
+                // Usar cargoId (entero) para la actualización
+                String updateSql = "UPDATE Personales SET cedula=?, nombre_completo=?, cargo=?, telefono=?, correo=?, estado=? WHERE id=?";
+                ps = conn.prepareStatement(updateSql);
+                ps.setInt(1, Integer.parseInt(cedula)); // CORRECCIÓN: Usar setInt para columna INT
+                ps.setString(2, nombre);
+                ps.setInt(3, Integer.parseInt(cargoId)); // Almacenar como ID entero
+                ps.setString(4, telefono);
+                ps.setString(5, correo);
+                ps.setString(6, estado);
+                ps.setInt(7, Integer.parseInt(pk));
+                ps.executeUpdate();
+                out.print("exito"); 
+                break;
+
+            case "eliminar":
+                String deleteSql = "DELETE FROM Personales WHERE id=?";
+                ps = conn.prepareStatement(deleteSql);
+                ps.setInt(1, Integer.parseInt(pk));
+                int rowsAffected = ps.executeUpdate();
+                if (rowsAffected > 0) {
+                    out.print("exito");
+                } else {
+                    out.print("no_encontrado");
+                }
+                break;
+            
+            case "listarPuestos": // New case to list puestos
+                st = conn.createStatement();
+                rs = st.executeQuery("SELECT id, nombre FROM p_puesto ORDER BY nombre ASC");
+                while(rs.next()){
+%>
+                    <option value="<%= rs.getInt("id")%>"><%= rs.getString("nombre")%></option>
+<%
+                }
+                break;
+
+            default:
+                response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                out.print("Tipo de operación no reconocido.");
+                break;
+        }
+    } catch (SQLException e) {
+        // Captura de errores de SQL. Imprime la traza de la pila y el mensaje de error de SQL.
+        e.printStackTrace(); // Esto va a los logs del servidor
+        response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+        out.print("error_bd: " + e.getMessage()); // Muestra el mensaje de error de SQL al cliente
+    } catch (NumberFormatException e) {
+        // Captura de errores de formato numérico (ej. si cargoId o cedula no es un número válido)
+        e.printStackTrace(); // Esto va a los logs del servidor
+        response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+        out.print("error_formato_id: " + e.getMessage()); // Muestra el mensaje de error de formato al cliente
+    } finally {
+        // Cierre de recursos de la base de datos
+        if (rs != null) try { rs.close(); } catch (SQLException ignore) {}
+        if (st != null) try { st.close(); } catch (SQLException ignore) {}
+        if (ps != null) try { ps.close(); } catch (SQLException ignore) {}
+        if (conn != null && !conn.isClosed()) {
+            try { conn.close(); } catch (SQLException ignore) {}
+        }
+    }
+%>

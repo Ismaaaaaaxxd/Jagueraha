@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="usuarios_por_id" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d33f5016-06f9-4aee-903f-5026806c9b62">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Postgres"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="usuarioId" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[SELECT u.id, u.nombre, u.usuario, u.fecha_registro, p.rol
+            FROM usuarios u
+            INNER JOIN puesto p ON u.rol = p.id
+            WHERE u.id = $P{usuarioId}]]>
+	</queryString>
+	<field name="id" class="java.lang.Integer"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="usuario" class="java.lang.String"/>
+	<field name="fecha_registro" class="java.sql.Timestamp"/>
+	<field name="rol" class="java.lang.String"/>
+	<title>
+		<band height="60">
+			<staticText>
+				<reportElement x="0" y="10" width="555" height="30" uuid="afd4d8e1-2e0b-4e27-b11f-7455914e4b15"/>
+				<textElement textAlignment="Center">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reporte de Usuario por ID]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="130">
+			<textField>
+				<reportElement x="0" y="0" width="200" height="20" uuid="1181a3f3-225c-4167-b3f4-353e09c1546b"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["ID: " + $F{id}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="25" width="300" height="20" uuid="a9e3bd9e-9c56-4812-b2d3-634bd4aafc39"/>
+				<textFieldExpression><![CDATA["Nombre: " + $F{nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="50" width="300" height="20" uuid="944882ff-48e0-4a36-a687-063fbd22da43"/>
+				<textFieldExpression><![CDATA["Usuario: " + $F{usuario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="75" width="300" height="20" uuid="9b7f971a-2533-415e-9140-002cfee98f96"/>
+				<textFieldExpression><![CDATA["Rol: " + $F{rol}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy HH:mm">
+				<reportElement x="0" y="100" width="300" height="20" uuid="9673e031-a9c7-411d-8ec1-963bc13726a0"/>
+				<textFieldExpression><![CDATA["Fecha de Registro: " + $F{fecha_registro}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

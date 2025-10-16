@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="VehiculoPorId" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b45692f8-528a-4aa9-9f07-a574c93d2458">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Postgres"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="ID_VEHICULO" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[SELECT v.id, v.descripcion, v.color, v.chapa, v.capacidad_litros, 
+               m.nombre AS nombre_modelo, ma.nombre AS nombre_marca
+        FROM vehiculos v
+        JOIN modelos m ON v.id_modelo = m.id
+        JOIN marcas ma ON v.id_marca = ma.id
+        WHERE v.id = $P{ID_VEHICULO}]]>
+	</queryString>
+	<field name="id" class="java.lang.Integer"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="color" class="java.lang.String"/>
+	<field name="chapa" class="java.lang.String"/>
+	<field name="capacidad_litros" class="java.lang.String"/>
+	<field name="nombre_modelo" class="java.lang.String"/>
+	<field name="nombre_marca" class="java.lang.String"/>
+	<title>
+		<band height="60">
+			<staticText>
+				<reportElement x="0" y="10" width="555" height="30" uuid="31a748f8-17f4-4074-9716-f43c476d073c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reporte de Vehículo]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="140">
+			<staticText>
+				<reportElement x="0" y="0" width="150" height="20" uuid="15892559-28f3-4b49-9693-a286104cf3b0"/>
+				<text><![CDATA[ID Vehículo:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="0" width="200" height="20" uuid="7f114282-c3cd-43c0-9dbd-bbcc9907f417"/>
+				<textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="20" width="150" height="20" uuid="c28d0985-d746-4ab2-8183-229470463240"/>
+				<text><![CDATA[Descripción:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="20" width="300" height="20" uuid="58364812-e575-4107-9baa-bf1df21568a2"/>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="40" width="150" height="20" uuid="da596dfd-1a40-43c7-a2ab-5655ed63e304"/>
+				<text><![CDATA[Color:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="40" width="200" height="20" uuid="df6ce9e0-3c53-4cef-b0f6-fe1e126a9aeb"/>
+				<textFieldExpression><![CDATA[$F{color}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="60" width="150" height="20" uuid="c93a7d45-fff4-4c22-8868-ad00aa5a6380"/>
+				<text><![CDATA[Chapa:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="60" width="200" height="20" uuid="5f56585c-6ccd-492c-8da9-4c17113c8c1b"/>
+				<textFieldExpression><![CDATA[$F{chapa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="80" width="150" height="20" uuid="7adf52c7-5e5e-4bb6-9c09-6accf9d3f940"/>
+				<text><![CDATA[Capacidad Litros:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="80" width="200" height="20" uuid="55e717df-8f17-4763-a9bb-76b34864efa9"/>
+				<textFieldExpression><![CDATA[$F{capacidad_litros}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="100" width="150" height="20" uuid="56bca2a1-c2f2-4ed0-b7d7-7b13881f4861"/>
+				<text><![CDATA[Modelo:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="100" width="200" height="20" uuid="c9d443d6-3475-4c7a-a81d-efea2ba3ca61"/>
+				<textFieldExpression><![CDATA[$F{nombre_modelo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="120" width="150" height="20" uuid="24a3bf84-12f5-453c-ae9f-32335c1ce0f5"/>
+				<text><![CDATA[Marca:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="160" y="120" width="200" height="20" uuid="ffc56ca6-9717-4bc7-8394-962fc5369c52"/>
+				<textFieldExpression><![CDATA[$F{nombre_marca}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
